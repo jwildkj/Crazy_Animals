@@ -32,7 +32,7 @@ public class DialogueManager : MonoBehaviour
 
     void Update()
     {
-        if (isDialogue && !isSelect)
+        if (isDialogue && !isSelect&& !logManager.isLogOpened)
         {
             DialogueInputHandler();
         }

@@ -6,7 +6,10 @@ using TMPro;
 
 public class LogManager : MonoBehaviour
 {
+    public bool isLogOpened;
+
     [Header("UI")]
+    public GameObject backdrop;
     public GameObject logPanel;         // 전체 로그 창
     public Transform contentTransform;  // Scroll View의 Content
     public GameObject logItemPrefab;    // 대사 한 줄 프리팹
@@ -18,13 +21,25 @@ public class LogManager : MonoBehaviour
     private void Awake()
     {
         logPanel.SetActive(false);
+        backdrop.SetActive(false);
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.H))
+        //if (Input.GetKeyDown(KeyCode.H))
+        //{
+        //    OpenLog();
+        //}
+        if (isLogOpened && Input.GetMouseButtonDown(0))
         {
-            OpenLog();
+            // 마우스 클릭 위치가 UI 위에 있는지 확인
+            if (!RectTransformUtility.RectangleContainsScreenPoint(
+                logPanel.GetComponent<RectTransform>(),
+                Input.mousePosition,
+                null))
+            {
+                CloseLog();
+            }
         }
     }
 
@@ -45,15 +60,22 @@ public class LogManager : MonoBehaviour
 
     public void OpenLog()
     {
-        bool isActive = !logPanel.activeSelf;
-        logPanel.SetActive(isActive);
+        //bool isActive = !logPanel.activeSelf;
+        isLogOpened = true;
+        logPanel.SetActive(true);
+        backdrop.SetActive(true);
 
-        if (isActive)
-        {
-            // 창을 열 때 스크롤을 맨 아래(최신 대사)로 이동
-            Canvas.ForceUpdateCanvases();
-            scrollRect.verticalNormalizedPosition = 0f;
-        }
+        // 창을 열 때 스크롤을 맨 아래(최신 대사)로 이동
+        Canvas.ForceUpdateCanvases();
+        scrollRect.verticalNormalizedPosition = 0f;
+
+    }
+
+    public void CloseLog()
+    {
+        backdrop.SetActive(false);
+        logPanel.SetActive(false);
+        isLogOpened = false;
     }
 
     public void ClearLog()
