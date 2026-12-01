@@ -20,8 +20,8 @@ public class LogManager : MonoBehaviour
 
     private void Awake()
     {
-        logPanel.SetActive(false);
         backdrop.SetActive(false);
+        logPanel.SetActive(false);
     }
 
     private void Update()
