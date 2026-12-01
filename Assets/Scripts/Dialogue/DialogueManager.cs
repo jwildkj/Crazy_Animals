@@ -121,6 +121,8 @@ public class DialogueManager : MonoBehaviour
             }
 
             //5. End
+            GameManager gameManager = FindObjectOfType<GameManager>();
+            gameManager.LastOrderLine = currentDialogue.content[currentDialogue.content.Length - 1];
             EndDialogue();
         }
     }

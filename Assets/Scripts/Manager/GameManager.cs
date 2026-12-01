@@ -41,6 +41,8 @@ public class GameManager : MonoBehaviour
 
     public bool ReturningFromTeaGame;
 
+    public string LastOrderLine;
+
     private void Awake()
     {
         if (instance == null)
@@ -58,6 +60,7 @@ public class GameManager : MonoBehaviour
         }
 
     }
+
     private void Init()
     {
         Debug.Log("INIT");
