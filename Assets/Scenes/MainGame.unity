@@ -1660,6 +1660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   reportBackground: {fileID: 1590996870}
   reportPanel: {fileID: 876084288}
+  dayText: {fileID: 511547185}
   customers:
   - {fileID: 1332569537}
   - {fileID: 1101111674}

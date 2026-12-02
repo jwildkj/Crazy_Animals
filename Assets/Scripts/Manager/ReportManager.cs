@@ -10,6 +10,7 @@ public class ReportManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private GameObject reportBackground;
     [SerializeField] private GameObject reportPanel;
+    [SerializeField] private TextMeshProUGUI dayText;
     [SerializeField] private List<Image> customers = new List<Image>();
     //[SerializeField] private GameObject customerImage0;
     //[SerializeField] private GameObject customerImage1;
@@ -24,18 +25,19 @@ public class ReportManager : MonoBehaviour
     private void Start()
     {
         reportBackground.SetActive(false);
-        reportPanel.SetActive(false);           
-        
+        reportPanel.SetActive(false);              
     }
 
 
     private void SetReport()
     {
+        SetDay();
+
+        SetPortrait();
+
         int perfect = GameManager.instance.Success;
         int fail = GameManager.instance.Fail;
         int trash = GameManager.instance.Trash;
-
-        SetPortrait();
 
         SetCount(prefectCount, perfect);
         SetCount(failCount, fail);
@@ -45,6 +47,12 @@ public class ReportManager : MonoBehaviour
         //float achievement = (float)perfect / (perfect + fail) * 100;
         //string str_achievement = achievement.ToString("#.#");
         //achievementRate.text = ": " + str_achievement + "%";
+    }
+
+    private void SetDay()
+    {
+        int day = DataManager.instance.Day + 1;
+        dayText.text = day + "ÀÏÂ°";
     }
 
     private void SetPortrait()
