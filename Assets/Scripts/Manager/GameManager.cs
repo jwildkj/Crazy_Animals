@@ -4,13 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using static Func;
-[System.Serializable]
-public class OrderData
-{
-    public RecipeData RecipeData;
-    public bool Succeded;
-    public int Price;
-}
+
 [System.Serializable]
 public class EventDataa
 {
@@ -27,10 +21,12 @@ public class GameManager : MonoBehaviour
 
     [Space(100)]
     [Header("Internal")]
+    public int Success;
+    public int Fail;
+    public int Trash;
     [SerializeField] private int Curevent = 0;
     public int CurdrinkCount = 0;
     public List<RecipeData> CurDrinks;
-    public List<OrderData> OrderData = new List<OrderData>();
 
     private DialogueType currentDialogueType;
     public enum DialogueType
@@ -81,7 +77,9 @@ public class GameManager : MonoBehaviour
             ReturningFromTeaGame = false;
             return;
         }
-        OrderData.Clear();
+        Success = 0;
+        Fail = 0;
+        Trash = 0;
         StartDay();
         //if ( State.NORMAL == Curstate) StartDay();
         //else StartDialogue();
@@ -166,26 +164,21 @@ public class GameManager : MonoBehaviour
 
         foreach (var item in OrderedDrinks)
         {
-            OrderData orderData = new OrderData();
             int idx = recipeData.IndexOf(item);
-            orderData.RecipeData = item;
-            orderData.Price = item.price;
             if (idx != -1)
             {
-                orderData.Succeded = true;
                 Debug.Log("GameManager Judge 성공");
+                Success++;
 
                 StartDialogue($"Dialogues/{Days[DataManager.instance.Day].Events[Curevent].resultCSV}", 0, $"Dialogues/{Days[DataManager.instance.Day].Events[Curevent].resultSelectCSV}");
 
             }
             else
             {
-                orderData.Succeded = false;
                 Debug.Log("GameManager Judge 실패");
-
+                Fail++;
                 StartDialogue($"Dialogues/{Days[DataManager.instance.Day].Events[Curevent].resultCSV}", 1, $"Dialogues/{Days[DataManager.instance.Day].Events[Curevent].resultSelectCSV}");
             }
-            OrderData.Add(orderData);
         }
     }
 

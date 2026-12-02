@@ -13,23 +13,42 @@ public class ReportManager : MonoBehaviour
     [SerializeField] private GameObject customerImage2;
     [SerializeField] private TextMeshProUGUI prefectCount;
     [SerializeField] private TextMeshProUGUI failCount;
-    [SerializeField] private TextMeshProUGUI throwCount;
+    [SerializeField] private TextMeshProUGUI trashCount;
     [SerializeField] private TextMeshProUGUI achievementRate;
 
-    private void Awake()
+    private void Start()
     {
         reportBackground.SetActive(false);
-        reportPanel.SetActive(false);
+        reportPanel.SetActive(false);        
     }
+
 
     private void SetReport()
     {
+        int perfect = GameManager.instance.Success;
+        int fail = GameManager.instance.Fail;
+        int trash = GameManager.instance.Trash;
 
+        SetCount(prefectCount, perfect);
+        SetCount(failCount, fail);
+        SetCount(trashCount, trash);
+        //float successRate = (float)perfect / (perfect + fail) * 100;
+        //successRate = Math.round(successRate * 10) / 10.0f;
+
+        float achievement = (float)perfect / (perfect + fail) * 100;
+        string str_achievement = achievement.ToString("#.#");
+        Debug.Log($"acivement: {achievement}, str_achievement: {str_achievement}");
+        achievementRate.text = ": " + str_achievement + "%";
+    }
+
+    private void SetCount(TextMeshProUGUI text, int count)
+    {
+        text.text = count + "잔";
     }
 
     public void OpenReport()
     {
-        //데이터넣는거함수쓰기
+        SetReport();
 
         reportBackground.SetActive(true);
         reportPanel.SetActive(true);

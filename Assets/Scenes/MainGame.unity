@@ -316,7 +316,7 @@ GameObject:
   - component: {fileID: 229953248}
   - component: {fileID: 229953247}
   m_Layer: 0
-  m_Name: Text_ThrowTea_Count
+  m_Name: Text_TrashTea_Count
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1013,7 +1013,7 @@ GameObject:
   - component: {fileID: 766419435}
   - component: {fileID: 766419434}
   m_Layer: 0
-  m_Name: Text_ThrowTea
+  m_Name: Text_TrashTea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1252,7 +1252,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1028156540}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ReportManager, Assembly-CSharp
         m_MethodName: Confirm
         m_Mode: 1
@@ -1607,6 +1607,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1022811287}
   - component: {fileID: 1022811286}
+  - component: {fileID: 1022811289}
+  - component: {fileID: 1022811288}
   m_Layer: 0
   m_Name: UIManager
   m_TagString: UI
@@ -1644,6 +1646,45 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1022811288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022811285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0024a16d520b5ab43a83a2f8dc035f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  reportBackground: {fileID: 1590996870}
+  reportPanel: {fileID: 876084288}
+  customerImage0: {fileID: 1332569535}
+  customerImage1: {fileID: 1101111672}
+  customerImage2: {fileID: 1981605765}
+  prefectCount: {fileID: 1821573211}
+  failCount: {fileID: 298155013}
+  trashCount: {fileID: 229953247}
+  achievementRate: {fileID: 1416435523}
+--- !u!114 &1022811289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022811285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a23cb4144939ce84999f6d5e943dd507, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLogOpened: 0
+  backdrop: {fileID: 1908408354}
+  logPanel: {fileID: 1266617149871995774}
+  contentTransform: {fileID: 1266617149620168515}
+  logItemPrefab: {fileID: 942990667879868502, guid: e09e7f403a064804cbfd596fed9894a0, type: 3}
+  scrollRect: {fileID: 1266617150240125067}
 --- !u!1 &1028156538
 GameObject:
   m_ObjectHideFlags: 0
@@ -1653,7 +1694,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1028156539}
-  - component: {fileID: 1028156540}
   m_Layer: 0
   m_Name: ReportUI
   m_TagString: Untagged
@@ -1678,27 +1718,6 @@ Transform:
   m_Father: {fileID: 2629683709644637377}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1028156540
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1028156538}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0024a16d520b5ab43a83a2f8dc035f40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  reportBackground: {fileID: 0}
-  reportPanel: {fileID: 0}
-  customerImage0: {fileID: 0}
-  customerImage1: {fileID: 0}
-  customerImage2: {fileID: 0}
-  prefectCount: {fileID: 0}
-  failCount: {fileID: 0}
-  throwCount: {fileID: 0}
-  achievementRate: {fileID: 0}
 --- !u!1 &1057497641
 GameObject:
   m_ObjectHideFlags: 0
@@ -3097,7 +3116,7 @@ MonoBehaviour:
   dialogueUI: {fileID: 2629683710814894385}
   dialogueParser: {fileID: 1910394653}
   selectParser: {fileID: 1910394652}
-  logManager: {fileID: 1266617150617607126}
+  logManager: {fileID: 1022811289}
   isDialogue: 0
   isSelect: 0
   isNext: 0
@@ -3599,10 +3618,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 23592d6aea7288245892c8fd3632b086, type: 2}
     - {fileID: 11400000, guid: 4c7308078cd388c4a85d7a1fb8640815, type: 2}
     - {fileID: 11400000, guid: 634e9b4bee6359e48a231453556a288c, type: 2}
+  Success: 0
+  Fail: 0
+  Trash: 0
   Curevent: 0
   CurdrinkCount: 0
   CurDrinks: []
-  OrderData: []
   ReturningFromTeaGame: 0
   LastOrderLine: 
 --- !u!4 &2115372727
@@ -4387,7 +4408,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1266617150617607127}
-  - component: {fileID: 1266617150617607126}
   m_Layer: 0
   m_Name: LogUI
   m_TagString: Untagged
@@ -4395,24 +4415,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1266617150617607126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1266617150617607120}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a23cb4144939ce84999f6d5e943dd507, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isLogOpened: 0
-  backdrop: {fileID: 1908408354}
-  logPanel: {fileID: 1266617149871995774}
-  contentTransform: {fileID: 1266617149620168515}
-  logItemPrefab: {fileID: 942990667879868502, guid: e09e7f403a064804cbfd596fed9894a0, type: 3}
-  scrollRect: {fileID: 1266617150240125067}
 --- !u!4 &1266617150617607127
 Transform:
   m_ObjectHideFlags: 0

@@ -357,6 +357,7 @@ public class TeaGamemanager : MonoBehaviour
             else if (CurBases.Count == 2) Animationmanager.instance.PlayAnim(6, "MiddleToppingDisappear", true);
             else if (CurBases.Count == 3) Animationmanager.instance.PlayAnim(6, "TopToppingDisappear", true);
         }
+        GameManager.instance.Trash++;
         CurBases.Clear();
         CurToppings.Clear();
         CurDrink = null;
