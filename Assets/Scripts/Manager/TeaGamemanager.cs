@@ -357,10 +357,15 @@ public class TeaGamemanager : MonoBehaviour
             else if (CurBases.Count == 2) Animationmanager.instance.PlayAnim(6, "MiddleToppingDisappear", true);
             else if (CurBases.Count == 3) Animationmanager.instance.PlayAnim(6, "TopToppingDisappear", true);
         }
-        for (int i = 0; i < LeafUImages.Length; i++)
+
+        DelayAction(GameManager.instance, 0.8f, () =>
         {
-            LeafImages[i].sprite = Resourcemanager.instance.GetSprite("Empty", 0);
-        }
+            for (int i = 0; i < LeafUImages.Length; i++)
+            {
+                LeafImages[i].sprite = Resourcemanager.instance.GetSprite("Empty", 0);
+            }
+
+        });
         GameManager.instance.Trash++;
         CurBases.Clear();
         CurToppings.Clear();
@@ -384,10 +389,6 @@ public class TeaGamemanager : MonoBehaviour
         CurBases.Clear();
         CurToppings.Clear();
         CurDrink = null;
-        for (int i = 0; i < LeafUImages.Length; i++)
-        {
-            LeafImages[i].sprite = Resourcemanager.instance.GetSprite("Empty", 0);
-        }
 
         Animationmanager.instance.PlayAnim(5, "TheometerDisappear");
         Animationmanager.instance.PlayAnim(7, "NextTea");
@@ -395,6 +396,10 @@ public class TeaGamemanager : MonoBehaviour
         for (int i = 0; i < prevbasecount; i++) Animationmanager.instance.PlayAnim(i, "TeaLeafDisappear", true);
         Animationmanager.instance.PlayAnim(3, "Toingred");
         yield return new WaitForSeconds(0.5f);
+        for (int i = 0; i < LeafUImages.Length; i++)
+        {
+            LeafImages[i].sprite = Resourcemanager.instance.GetSprite("Empty", 0);
+        }
         Toppings.sprite = Resourcemanager.instance.GetSprite("Empty", 0);
         LeafUIs.gameObject.SetActive(true);
         Theometer.gameObject.SetActive(false);
