@@ -50,25 +50,49 @@ public class ReportManager : MonoBehaviour
     private void SetPortrait()
     {
         EventData[] eventData = GameManager.instance.Days[DataManager.instance.Day].Events;
-        Sprite customer= null;
+        int slotIndex = 0; // customers UI 슬롯용 인덱스 (0, 1, 2)
+        //Sprite customer= null;
+        //bool isMonologue = false;
 
-        for(int i = 0; i < eventData.Length; ++i)
+        for (int i = 0; i < eventData.Length; ++i)
         {
-            CustomerData[] customerData = eventData[i].Customers;
-            for (int j = 0; j < customerData.Length; j++)
+            if (slotIndex >= customers.Count)
             {
-                if (customerData[j] != null)
+                break; // customers 배열 범위 초과 방지
+            }            
+
+            CustomerData[] customerData = eventData[i].Customers;
+            bool isMonologue = true;
+            Sprite customer = null;
+
+            if (customerData != null)
+            {
+                for (int j = 0; j < customerData.Length; j++)
                 {
-                    if (customerData[j].name == "명인" || customers[j].name == "명재")
+                    if (customerData[j] != null)
                     {
-                        customer = MyeongThumb;
+                        isMonologue = false;
+
+                        if (customerData[j].name == "명인" || customerData[j].name == "명재")
+                        {
+                            customer = MyeongThumb;
+                        }
+                        else
+                        {
+                            customer = customerData[j].Subnail;
+                        }
                         break;
                     }
-                    customer = customerData[j].Subnail;
-                    break;
                 }
             }
-            customers[i].sprite = customer;
+
+            if (isMonologue)
+            {
+                continue;
+            }
+
+            customers[slotIndex].sprite = customer;
+            slotIndex++;
         }
     }
 
