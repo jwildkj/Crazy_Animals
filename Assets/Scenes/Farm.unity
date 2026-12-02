@@ -8366,7 +8366,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ca8abb9fe805f147946144c75bf5642, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Percent: 100
+  Percent: 50
 --- !u!224 &126173230635748965
 RectTransform:
   m_ObjectHideFlags: 0
