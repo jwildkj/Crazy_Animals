@@ -1660,13 +1660,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   reportBackground: {fileID: 1590996870}
   reportPanel: {fileID: 876084288}
-  customerImage0: {fileID: 1332569535}
-  customerImage1: {fileID: 1101111672}
-  customerImage2: {fileID: 1981605765}
+  customers:
+  - {fileID: 1332569537}
+  - {fileID: 1101111674}
+  - {fileID: 1981605767}
   prefectCount: {fileID: 1821573211}
   failCount: {fileID: 298155013}
   trashCount: {fileID: 229953247}
   achievementRate: {fileID: 1416435523}
+  MyeongThumb: {fileID: 21300000, guid: e503afb15eb9590468bc545cd01c9c4d, type: 3}
 --- !u!114 &1022811289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3593,7 +3595,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dd45824a8ef2714bb8b90c59ac74b57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialogueManager: {fileID: 0}
+  dialogueManager: {fileID: 1910394651}
   Days:
   - Events:
     - {fileID: 11400000, guid: 803c4b772033bfe4ebde7446f85f591a, type: 2}
