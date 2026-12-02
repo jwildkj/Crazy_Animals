@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CrowController : MonoBehaviour
+public class FarmCrowController : MonoBehaviour
 {
     [SerializeField] private int Percent;
     Animator animator;
