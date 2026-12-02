@@ -85,13 +85,21 @@ public class ReportManager : MonoBehaviour
 
         if (total != 0)
         {
-            achievement = (float)_perfect / total * 100;
-            str_achievement = achievement.ToString("#.#");
+            if (_perfect == 0)
+            {
+                str_achievement = "0";
+            }
+            else
+            {
+                achievement = (float)_perfect / total * 100;
+                str_achievement = achievement.ToString("#.#");
+            }            
         }
 
         Debug.Log($"achievement: {achievement}, str_achievement: {str_achievement}");
 
-        achievementRate.text = ": " + achievement.ToString() + "%";
+        //achievementRate.text = ": " + achievement.ToString() + "%";
+        achievementRate.text = ": " + str_achievement + "%";
     }
 
     public void OpenReport()
