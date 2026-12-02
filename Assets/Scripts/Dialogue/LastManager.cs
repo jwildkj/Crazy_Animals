@@ -50,9 +50,8 @@ public class LastManager : MonoBehaviour
 
     public void SetLastOrder()
     {
-        GameManager gameManager = FindObjectOfType<GameManager>();
         //replaceText
-        string replaceText = gameManager.LastOrderLine;
+        string replaceText = GameManager.instance.LastOrderLine;
 
         replaceText = replaceText.Replace("#", ","); //# ¡æ ,
         replaceText = replaceText.Replace("@", "\n"); //@ ¡æ \n    

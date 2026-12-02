@@ -9,11 +9,11 @@ public class LogManager : MonoBehaviour
     public bool isLogOpened;
 
     [Header("UI")]
-    public GameObject backdrop;
-    public GameObject logPanel;         // 전체 로그 창
-    public Transform contentTransform;  // Scroll View의 Content
-    public GameObject logItemPrefab;    // 대사 한 줄 프리팹
-    public ScrollRect scrollRect;       // 자동 스크롤용
+    [SerializeField] private GameObject backdrop;
+    [SerializeField] private GameObject logPanel;         // 전체 로그 창
+    [SerializeField] private Transform contentTransform;  // Scroll View의 Content
+    [SerializeField] private GameObject logItemPrefab;    // 대사 한 줄 프리팹
+    [SerializeField] private ScrollRect scrollRect;       // 자동 스크롤용
 
     // 대사 기록을 저장할 리스트 (최대 개수 제한 가능)
     private List<Log> logHistory = new List<Log>();

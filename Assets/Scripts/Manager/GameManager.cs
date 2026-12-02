@@ -249,7 +249,9 @@ public class GameManager : MonoBehaviour
 
         if (IsDayFinished())
         {
-            Invoke("DayEnd", 1);
+            //Invoke("DayEnd", 1);
+            ReportManager reportManager = FindObjectOfType<ReportManager>();
+            reportManager.OpenReport();
         }
         else
         {
@@ -262,7 +264,7 @@ public class GameManager : MonoBehaviour
         return Curevent >= Days[DataManager.instance.Day].Events.Length;
     }
 
-    private void DayEnd()
+    public void DayEnd()
     {
         ++DataManager.instance.Day;
         Curevent = 0;
