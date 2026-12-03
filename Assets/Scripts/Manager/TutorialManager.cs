@@ -14,8 +14,6 @@ public class TutorialManager : MonoBehaviour
     {
         if (DataManager.instance.Teagame > 1) return;   
         if (DataManager.instance.Teagame == 0){
-            teagamemanager.DisableTeaButton(new Vector2(0, 0));
-            teagamemanager.DisableTeaButton(new Vector2(1, 0));
             prev = gameObject.transform.GetChild(0).gameObject;
             prev.SetActive(true);
         }

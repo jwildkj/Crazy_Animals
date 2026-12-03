@@ -261,7 +261,7 @@ public class GameManager : MonoBehaviour
     {
         ++DataManager.instance.Day;
         Curevent = 0;
-        if(DataManager.instance.Day > 4) Scenemanager.instance.FadeOutAndChangeScene("Ending");
+        if(DataManager.instance.Day > 2) Scenemanager.instance.FadeOutAndChangeScene("Ending");
         else Scenemanager.instance.FadeOutAndChangeScene("Farm");
     }
 }
