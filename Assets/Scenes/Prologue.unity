@@ -1221,8 +1221,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Types:
   - Audiomanager
+  - Audiomanager
   - Scenemanager
   Params:
+  - PParams:
+    - ButtonSelect
   - PParams:
     - 0
   - PParams:
@@ -1230,6 +1233,18 @@ MonoBehaviour:
   Event:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
         m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
         m_MethodName: PlayBGMString
@@ -2190,7 +2205,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0752553840867644eb2cccc2907f0fb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pages: []
+  Pages: []
+  Audios:
+  - CutIdx: 3
+    AudioName: Sigh
+  - CutIdx: 4
+    AudioName: Collapse
+  - CutIdx: 5
+    AudioName: Paper
+  - CutIdx: 9
+    AudioName: Paper2
+  - CutIdx: 10
+    AudioName: Wind
   Pageidx: 0
   Cutidx: 0
 --- !u!4 &2089286652

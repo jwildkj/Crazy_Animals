@@ -28,6 +28,7 @@ public class TitleCrowController : MonoBehaviour
     public void Run()
     {
         anim.clip = anim.GetClip("CrowDisappear");
+        Audiomanager.instance.PlaySFXName("Crow");
         anim.Play();
         Invoke("CleanUp", 0.7f);
     }

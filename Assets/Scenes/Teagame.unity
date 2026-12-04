@@ -136,6 +136,7 @@ GameObject:
   - component: {fileID: 26094307}
   - component: {fileID: 26094306}
   - component: {fileID: 26094309}
+  - component: {fileID: 26094310}
   m_Layer: 5
   m_Name: 1
   m_TagString: Untagged
@@ -315,6 +316,38 @@ MonoBehaviour:
             m_StringArgument: "\uB179\uCC28"
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &26094310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26094304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - Water
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &29200019
 GameObject:
   m_ObjectHideFlags: 0
@@ -404,6 +437,7 @@ GameObject:
   - component: {fileID: 31610402}
   - component: {fileID: 31610401}
   - component: {fileID: 31610404}
+  - component: {fileID: 31610405}
   m_Layer: 5
   m_Name: 13
   m_TagString: Untagged
@@ -583,6 +617,38 @@ MonoBehaviour:
             m_StringArgument: "\uB179\uCC28"
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &31610405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31610399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - Grass
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &68644028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1646,6 +1712,7 @@ GameObject:
   - component: {fileID: 272266631}
   - component: {fileID: 272266630}
   - component: {fileID: 272266633}
+  - component: {fileID: 272266634}
   m_Layer: 5
   m_Name: 4
   m_TagString: Untagged
@@ -1825,6 +1892,38 @@ MonoBehaviour:
             m_StringArgument: "\uB179\uCC28"
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &272266634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272266628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - Water
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &274604324
 GameObject:
   m_ObjectHideFlags: 0
@@ -2118,6 +2217,7 @@ GameObject:
   - component: {fileID: 386150558}
   - component: {fileID: 386150557}
   - component: {fileID: 386150560}
+  - component: {fileID: 386150561}
   m_Layer: 5
   m_Name: 5
   m_TagString: Untagged
@@ -2297,6 +2397,38 @@ MonoBehaviour:
             m_StringArgument: "\uB179\uCC28"
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &386150561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386150555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - Paper
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &386424508
 GameObject:
   m_ObjectHideFlags: 0
@@ -5916,6 +6048,7 @@ GameObject:
   - component: {fileID: 1355483813}
   - component: {fileID: 1355483812}
   - component: {fileID: 1355483815}
+  - component: {fileID: 1355483816}
   m_Layer: 5
   m_Name: 11
   m_TagString: Untagged
@@ -6095,6 +6228,38 @@ MonoBehaviour:
             m_StringArgument: "\uB179\uCC28"
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &1355483816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355483810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - Grass
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1388665069
 GameObject:
   m_ObjectHideFlags: 0
@@ -6355,6 +6520,7 @@ GameObject:
   - component: {fileID: 1459847562}
   - component: {fileID: 1459847564}
   - component: {fileID: 1459847565}
+  - component: {fileID: 1459847566}
   m_Layer: 5
   m_Name: 14
   m_TagString: Untagged
@@ -6534,6 +6700,38 @@ MonoBehaviour:
             m_StringArgument: "\uB179\uCC28"
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &1459847566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459847560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - Grass2
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1495849334
 GameObject:
   m_ObjectHideFlags: 0
@@ -8128,6 +8326,7 @@ GameObject:
   - component: {fileID: 1739444660}
   - component: {fileID: 1739444659}
   - component: {fileID: 1739444662}
+  - component: {fileID: 1739444663}
   m_Layer: 5
   m_Name: 9
   m_TagString: Untagged
@@ -8307,6 +8506,38 @@ MonoBehaviour:
             m_StringArgument: "\uB179\uCC28"
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &1739444663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739444657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - Water
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1746449065
 GameObject:
   m_ObjectHideFlags: 0
@@ -8470,6 +8701,7 @@ GameObject:
   - component: {fileID: 1752647340}
   - component: {fileID: 1752647342}
   - component: {fileID: 1752647343}
+  - component: {fileID: 1752647344}
   m_Layer: 5
   m_Name: 2
   m_TagString: Untagged
@@ -8649,6 +8881,38 @@ MonoBehaviour:
             m_StringArgument: "\uB179\uCC28"
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &1752647344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752647338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - Water
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1776122253
 GameObject:
   m_ObjectHideFlags: 0

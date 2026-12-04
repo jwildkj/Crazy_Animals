@@ -629,6 +629,7 @@ public class DialogueUI : MonoBehaviour
             }
 
             currentText.text += content[i];
+            Audiomanager.instance.PlaySubSFXName("Talk");
 
             yield return new WaitForSeconds(0.03f);
         }

@@ -3,6 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 [System.Serializable]
+class ComicAudio
+{
+    public int CutIdx;
+    public string AudioName;
+}
+[System.Serializable]
 class Cuts
 {
     public List<Transform> CutTrans = new List<Transform>();
@@ -11,9 +17,12 @@ public class PrologueManager : MonoBehaviour
 {
     private Transform ComicPar;
     
-    [SerializeField]List<Cuts> pages;
+    [SerializeField]List<Cuts> Pages;
+    [SerializeField]List<ComicAudio> Audios;
     [SerializeField]int Pageidx;
     [SerializeField]int Cutidx;
+    int Clickidx;
+    int Audiopointer;
     
     private void Start()
     {
@@ -26,29 +35,36 @@ public class PrologueManager : MonoBehaviour
             {
                 cut.CutTrans.Add(page.GetChild(j));
             }
-            pages.Add(cut);
+            Pages.Add(cut);
         }
+        Audiomanager.instance.PlaySFXName("Paper");
         Next();
     }
 
 
     public void Next()
     {
-        if(Pageidx == pages.Count - 1 && Cutidx == pages[Pageidx].CutTrans.Count)
+        if(Pageidx == Pages.Count - 1 && Cutidx == Pages[Pageidx].CutTrans.Count)
         {
             Audiomanager.instance.PlayBGM(0);
             Scenemanager.instance.FadeOutAndChangeScene("Farm");
             return;
         }
-        if (Pageidx < pages.Count && Cutidx < pages[Pageidx].CutTrans.Count) ++Cutidx;
-        else if (Pageidx < pages.Count) {
-            for (int i = 0; i < pages[Pageidx].CutTrans.Count; i++)
+        if (Audiopointer < Audios.Count && Clickidx == Audios[Audiopointer].CutIdx)
+        {
+            Audiomanager.instance.PlaySFXName(Audios[Audiopointer].AudioName);
+            ++Audiopointer;
+        }
+        ++Clickidx;
+        if (Pageidx < Pages.Count && Cutidx < Pages[Pageidx].CutTrans.Count) ++Cutidx;
+        else if (Pageidx < Pages.Count) {
+            for (int i = 0; i <     Pages[Pageidx].CutTrans.Count; i++)
             {
-                pages[Pageidx].CutTrans[i].gameObject.SetActive(false);
+                Pages[Pageidx].CutTrans[i].gameObject.SetActive(false);
             }
             ++Pageidx; Cutidx = 0; return; 
         }
-        
-        pages[Pageidx].CutTrans[Cutidx - 1].gameObject.SetActive(true);
+
+        Pages[Pageidx].CutTrans[Cutidx - 1].gameObject.SetActive(true);
     }
 }

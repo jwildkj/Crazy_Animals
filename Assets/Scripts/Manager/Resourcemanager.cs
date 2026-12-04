@@ -44,11 +44,12 @@ public class Resourcemanager : MonoBehaviour
     [Space(20)]
     public List<AudioClip> BGM;
     public List<AudioClip> SFX;
+    private Dictionary<string, int> SFXNameIdx = new Dictionary<string, int>();
 
     [Header("Sprites")]
     [Space(20)]
     public SpriteGroup[] sprites;
-    private Dictionary<string, int> GroupIdx = new Dictionary<string, int>();
+    private Dictionary<string, int> GroupNameIdx = new Dictionary<string, int>();
 
     private void Awake()
     {
@@ -91,10 +92,15 @@ public class Resourcemanager : MonoBehaviour
         AudioClip[] bgms = Resources.LoadAll<AudioClip>("Sounds/BGM");
         foreach (var item in bgms) BGM.Add(item);
         AudioClip[] vfxs = Resources.LoadAll<AudioClip>("Sounds/VFX");
-        foreach (var item in vfxs) SFX.Add(item);
+        for(int i = 0; i < vfxs.Length;i++)
+        {
+            SFX.Add(vfxs[i]);
+            SFXNameIdx.Add(vfxs[i].name, i);
+        }
+
 
         for (int i = 0;i < sprites.Length;i++) {
-            GroupIdx.Add(sprites[i].GroupName, i);
+            GroupNameIdx.Add(sprites[i].GroupName, i);
         }
 
     }
@@ -108,6 +114,11 @@ public class Resourcemanager : MonoBehaviour
 
     public Sprite GetSprite(string _groupname, int _idx)
     {
-        return sprites[GroupIdx[_groupname]].sprites[_idx];
+        return sprites[GroupNameIdx[_groupname]].sprites[_idx];
+    }
+
+    public AudioClip GetSFX(string _name)
+    {
+        return SFX[SFXNameIdx[_name]];
     }
 }

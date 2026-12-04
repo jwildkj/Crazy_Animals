@@ -144,6 +144,7 @@ public class ReportManager : MonoBehaviour
 
     public void Confirm()
     {
+        Audiomanager.instance.PlaySFXName("ButtonSelect");
         GameManager.instance.DayEnd();
     }
 }

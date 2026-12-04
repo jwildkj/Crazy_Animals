@@ -2412,13 +2412,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Types:
+  - Audiomanager
   - Scenemanager
   Params:
+  - PParams:
+    - ButtonSelect
   - PParams:
     - Prologue
   Event:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3636424691092501894, guid: 71e157b0336f6bb4ba4cf172e7c9ab23, type: 3}
         m_TargetAssemblyTypeName: Scenemanager, Assembly-CSharp
         m_MethodName: FadeOutAndChangeScene
@@ -2620,6 +2635,7 @@ GameObject:
   - component: {fileID: 537934756}
   - component: {fileID: 537934755}
   - component: {fileID: 537934754}
+  - component: {fileID: 537934757}
   m_Layer: 5
   m_Name: ExitBtn
   m_TagString: Untagged
@@ -2742,6 +2758,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 537934752}
   m_CullTransparentMesh: 1
+--- !u!114 &537934757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 537934752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - ButtonSelect
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &595670467
 GameObject:
   m_ObjectHideFlags: 0
@@ -4661,6 +4709,7 @@ GameObject:
   - component: {fileID: 1359963706}
   - component: {fileID: 1359963705}
   - component: {fileID: 1359963704}
+  - component: {fileID: 1359963707}
   m_Layer: 5
   m_Name: OptionBtn
   m_TagString: Untagged
@@ -4783,6 +4832,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1359963702}
   m_CullTransparentMesh: 1
+--- !u!114 &1359963707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359963702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - ButtonSelect
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1365325763
 GameObject:
   m_ObjectHideFlags: 0
@@ -17358,6 +17439,7 @@ GameObject:
   - component: {fileID: 1984894982}
   - component: {fileID: 1984894981}
   - component: {fileID: 1984894980}
+  - component: {fileID: 1984894983}
   m_Layer: 5
   m_Name: ContinueBtn
   m_TagString: Untagged
@@ -17480,6 +17562,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1984894978}
   m_CullTransparentMesh: 1
+--- !u!114 &1984894983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1984894978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb094d0fad41c1949a3c164ea9581a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Types:
+  - Audiomanager
+  Params:
+  - PParams:
+    - ButtonSelect
+  Event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 60622243085407262, guid: 683a02cd99f280f48b420d74ace28cfa, type: 3}
+        m_TargetAssemblyTypeName: Audiomanager, Assembly-CSharp
+        m_MethodName: PlaySFXName
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2001580863
 GameObject:
   m_ObjectHideFlags: 0

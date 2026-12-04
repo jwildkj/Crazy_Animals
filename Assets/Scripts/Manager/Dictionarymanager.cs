@@ -133,6 +133,7 @@ public class Dictionarymanager : MonoBehaviour
 
     private void GetCustomerInfo(CustomerData data)
     {
+        Audiomanager.instance.PlaySFXName("Paper");
         TurntoPage(2);
         Image subnail = CustomerInfo.transform.GetChild(1).gameObject.GetComponent<Image>();
         TextMeshProUGUI name =CustomerInfo.transform.GetChild(2).gameObject.GetComponent<TextMeshProUGUI>();
@@ -204,8 +205,8 @@ public class Dictionarymanager : MonoBehaviour
 
         return $"베이스 : {baseText}\n토핑 : {toppingText}";
     }
-    public void Next() { PageIdx++; UpdatePage(); }
-    public void Prev() { PageIdx--; UpdatePage(); }
+    public void Next() { PageIdx++; UpdatePage(); Audiomanager.instance.PlaySFXName("Paper"); }
+    public void Prev() { PageIdx--; UpdatePage(); Audiomanager.instance.PlaySFXName("Paper"); }
 
     void UpdatePage()
     {

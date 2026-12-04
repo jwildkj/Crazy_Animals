@@ -27,12 +27,14 @@ public class FarmCrowController : MonoBehaviour
     {
         if (!gameObject.activeInHierarchy) return;
         animator.Play("CrowCaw");
+        Audiomanager.instance.PlaySFXName("Crow");
     }
 
     public void Fly()
     {
         if (!gameObject.activeInHierarchy) return;
         animator.Play("CrowFly");
+        Audiomanager.instance.PlaySubSFXName("CrowFly");
         StartCoroutine(FlyAnim());
     }
 

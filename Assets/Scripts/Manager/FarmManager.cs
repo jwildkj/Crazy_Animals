@@ -48,6 +48,7 @@ public class FarmManager : MonoBehaviour
                 CropsBtn[realidx] = CropsPars[i].GetChild(j).GetComponent<Button>();
                 int idx = realidx;
                 CropsBtn[realidx].onClick.AddListener(()=>{
+                    Audiomanager.instance.PlaySFXName("Harvest");
                     CropsImg[idx].sprite = PlantedCropData[idx].GrowthSprites[0];
                     CropsBtn[idx].interactable = false;
                     CropGrowthIndex[idx] = 0;
@@ -88,6 +89,7 @@ public class FarmManager : MonoBehaviour
     public void ScrollLeft()
     {
         Scenemanager.instance.FadeOut(0.2f);
+            Audiomanager.instance.PlaySFXName("Grass");
         Func.DelayAction(this, 0.2f, () =>
         {
             SwipeUI.ToLeft();
@@ -98,6 +100,7 @@ public class FarmManager : MonoBehaviour
     public void ScrollRight()
     {
         Scenemanager.instance.FadeOut(0.2f);
+            Audiomanager.instance.PlaySFXName("Grass");
         Func.DelayAction(this, 0.2f, () =>
         {
             SwipeUI.ToRight();

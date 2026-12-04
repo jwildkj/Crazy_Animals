@@ -20,8 +20,16 @@ public class TeaGamemanager : MonoBehaviour
 
     private bool isbrewing;
     private bool brewfin;
-    public void BrewbuttonDown() { isbrewing = true; }
-    public void BrewbuttonUp() { isbrewing = false; brewfin = true; }
+    public void BrewbuttonDown() { 
+        Audiomanager.instance.SetLoop(1, true);
+        Audiomanager.instance.PlaySFXName("WaterBoil");
+        isbrewing = true; 
+    }
+    public void BrewbuttonUp() {
+        Audiomanager.instance.SetLoop(1, false);
+        Audiomanager.instance.StopSFX();
+        isbrewing = false; brewfin = true; 
+    }
 
     //---------------------Cacheing
     private TextMeshProUGUI Noti;
@@ -292,6 +300,7 @@ public class TeaGamemanager : MonoBehaviour
 
     public void ToMainGame()
     {
+        Audiomanager.instance.PlaySFXName("CupMove");
         if(CurDrinks.Count < GameManager.instance.CurdrinkCount)
         {
             StartCoroutine(NextTea());
@@ -366,6 +375,7 @@ public class TeaGamemanager : MonoBehaviour
             }
 
         });
+        Audiomanager.instance.PlaySFXName("Trash");
         GameManager.instance.Trash++;
         CurBases.Clear();
         CurToppings.Clear();
