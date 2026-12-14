@@ -54,7 +54,7 @@ public class DialogueUI : MonoBehaviour
     public int ContentCount => contentCount;
 
     [HideInInspector] public bool ignoreInputFrame = false;
-    [HideInInspector] public bool isContentTyping = false;
+    [HideInInspector] public bool isTyping = false;
     [HideInInspector] public bool skipContentTyping = false;
 
     [Header("Select State")]
@@ -126,7 +126,7 @@ public class DialogueUI : MonoBehaviour
     }
 
     #region Dialogue
-    public void PrintDialogue(Dialogue[] _dialogues, int startLine = 0)
+    public void ShowDialogue(Dialogue[] _dialogues, int startLine = 0)
     {
         dialogueManager.dialogues = _dialogues;
 
@@ -225,12 +225,12 @@ public class DialogueUI : MonoBehaviour
         }
 
         //replaceText
-        string replaceText = currentDialogue.content[contentCount];
+        string replaceText = ReplaceText(currentDialogue.content[contentCount]);
 
-        replaceText = replaceText.Replace("#", ","); //# → ,
-        replaceText = replaceText.Replace("@", "\n"); //@ → \n      
+        //replaceText = replaceText.Replace("#", ","); //# → ,
+        //replaceText = replaceText.Replace("@", "\n"); //@ → \n      
 
-        StartCoroutine(ContentTyping(currentDialogueText, replaceText));
+        StartCoroutine(TextTyping(currentDialogueText, replaceText, true));
     }
 
     public void EndDialogue()
@@ -244,19 +244,18 @@ public class DialogueUI : MonoBehaviour
     #endregion
 
     #region Select
-    public void ShowSelect(Select select)
+    public IEnumerator ShowSelect(Select select)
     {
         if (select == null)
         {
             Debug.LogError("ShowSelect received NULL Select.");
-            return;
+            yield break;
         }
 
         if (select.content == null || select.content.Length < 2)
         {
             Debug.LogError("Select must have exactly 2 choices.");
-
-            return;
+            yield break;
         }
 
         HideBubbles();
@@ -279,17 +278,13 @@ public class DialogueUI : MonoBehaviour
         selectButton2.SetActive(true);
 
         // 선택지 내용 출력
-        string text1 = currentSelect.content[0];
-        string text2 = currentSelect.content[1];
+        string text1 = ReplaceText(currentSelect.content[0]);
+        string text2 = ReplaceText(currentSelect.content[1]);
 
-        text1 = text1.Replace("#", ",");
-        text1 = text1.Replace("@", "\n");
-
-        text2 = text2.Replace("#", ",");
-        text2 = text2.Replace("@", "\n");
-
-        selectText1.text = text1;
-        selectText2.text = text2;
+        yield return StartCoroutine(TextTyping(selectText1, text1, false));
+        yield return StartCoroutine(TextTyping(selectText2, text2, false));
+        //selectText1.text = text1;
+        //selectText2.text = text2;
 
         HighlightSelectButton();
     }
@@ -608,37 +603,56 @@ public class DialogueUI : MonoBehaviour
     }
 
     #endregion
-    private IEnumerator ContentTyping(Text currentText, string content)
+
+    #region Text
+    private string ReplaceText(string _text)
     {
-        isContentTyping = true;
+        string replaceText = _text;
+
+        replaceText = replaceText.Replace("#", ","); //# → ,
+        replaceText = replaceText.Replace("@", "\n"); //@ → \n
+
+        return replaceText;
+    }
+
+    private IEnumerator TextTyping(Text currentText, string _text, bool isContent)
+    {
+        isTyping = true;
 
         ignoreInputFrame = true;
         yield return null; //1프레임 대기
         ignoreInputFrame = false;
 
-        dialogueManager.isNext = false;
+        if (isContent)
+        {
+            dialogueManager.isNext = false;
+        }
 
         currentText.text = "";
 
-        for (int i = 0; i < content.Length; i++)
+        for (int i = 0; i < _text.Length; i++)
         {
             if (skipContentTyping)
             {
-                currentText.text = content;
+                currentText.text = _text;
                 break;
             }
 
-            currentText.text += content[i];
+            currentText.text += _text[i];
             Audiomanager.instance.PlaySubSFXName("Talk");
 
             yield return new WaitForSeconds(0.03f);
         }
 
-        isContentTyping = false;
+        if (isContent)
+        {
+            dialogueManager.LogManager.AddLog(dialogueManager.dialogues[lineCount].name, _text);
+
+            dialogueManager.isNext = true;
+        }
+
+        isTyping = false;
         skipContentTyping = false;
-
-        dialogueManager.LogManager.AddLog(dialogueManager.dialogues[lineCount].name, content);
-
-        dialogueManager.isNext = true;
     }
+    #endregion
 }
