@@ -134,7 +134,7 @@ public class GameManager : MonoBehaviour
         //Curdialogue = 0;
         CurdrinkCount = Days[DataManager.instance.Day].Events[Curevent].OrderedDrinks.Count;
         CurDrinks = Days[DataManager.instance.Day].Events[Curevent].OrderedDrinks;
-
+        
         //UpdateDialogue();
 
         //PortraitManager.instance.SetCustomer(Days[Day].Events[Curevent].GetCustomer(POS.MIDDLE));
@@ -160,9 +160,7 @@ public class GameManager : MonoBehaviour
         currentDialogueType = DialogueType.RESULT;
         Debug.Log("DialogueType => RESULT");
 
-        List<RecipeData> OrderedDrinks = Days[DataManager.instance.Day].Events[Curevent].OrderedDrinks;
-
-        foreach (var item in OrderedDrinks)
+        foreach (var item in CurDrinks)
         {
             int idx = recipeData.IndexOf(item);
             if (idx != -1)

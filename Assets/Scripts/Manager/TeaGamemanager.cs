@@ -17,6 +17,7 @@ public class TeaGamemanager : MonoBehaviour
     [Header("Property")]
     [SerializeField] private Difficulty difficulty;
     [SerializeField] private float PointerSpeed;
+    [SerializeField] private int BaseLimit = 3; 
 
     private bool isbrewing;
     private bool brewfin;
@@ -120,12 +121,20 @@ public class TeaGamemanager : MonoBehaviour
 
 
         RefreshTeaRectUI();
-
+        BaseLimit = GameManager.instance.CurDrinks[0].requiredBases.Count;
+        if (BaseLimit == 1){
+            LeafUImages[1].gameObject.SetActive(false);
+            LeafUImages[2].gameObject.SetActive(false);
+        }
+        else if (BaseLimit == 2)
+        {
+            LeafUImages[2].gameObject.SetActive(false);
+        }
     }
     public void AddBase(int _base)
     {
-        if (CurBases.Count > 2){
-            Notificate("베이스는 3개 이하여야 합니다");
+        if (CurBases.Count > BaseLimit - 1){
+            Notificate("베이스는 " + BaseLimit.ToString() +"개 이하여야 합니다");
             return;
         }
         CurBases.Add((BASE)_base);

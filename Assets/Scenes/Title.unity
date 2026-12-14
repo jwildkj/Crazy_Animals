@@ -318,6 +318,7 @@ MonoBehaviour:
     sprites:
     - {fileID: 21300000, guid: f06a97ca67e7b0142a6cb33ad21b7e75, type: 3}
     - {fileID: 21300000, guid: 90c146973dd95624abeae4fa1a75d0f4, type: 3}
+    - {fileID: 21300000, guid: 7ad77e8f458cfa449b7cfca741908abb, type: 3}
   - GroupName: TeaSpritesBottom
     sprites:
     - {fileID: 21300000, guid: 0e75e7562eda8f6409133b02d978d1d9, type: 3}
