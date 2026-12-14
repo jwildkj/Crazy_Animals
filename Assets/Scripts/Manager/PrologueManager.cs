@@ -16,7 +16,7 @@ class Cuts
 public class PrologueManager : MonoBehaviour
 {
     private Transform ComicPar;
-    
+    [SerializeField] float ScrollSpeed;
     [SerializeField]List<Cuts> Pages;
     [SerializeField]List<ComicAudio> Audios;
     [SerializeField]int Pageidx;
@@ -39,6 +39,7 @@ public class PrologueManager : MonoBehaviour
         }
         Audiomanager.instance.PlaySFXName("Paper");
         Next();
+        StartCoroutine(PageScroller());
     }
 
 
@@ -47,7 +48,7 @@ public class PrologueManager : MonoBehaviour
         if(Pageidx == Pages.Count - 1 && Cutidx == Pages[Pageidx].CutTrans.Count)
         {
             Audiomanager.instance.PlayBGM(0);
-            Scenemanager.instance.FadeOutAndChangeScene("Farm");
+            if(Scenemanager.instance.IsFading == false)Scenemanager.instance.FadeOutAndChangeScene("Farm");
             return;
         }
         if (Audiopointer < Audios.Count && Clickidx == Audios[Audiopointer].CutIdx)
@@ -66,5 +67,14 @@ public class PrologueManager : MonoBehaviour
         }
 
         Pages[Pageidx].CutTrans[Cutidx - 1].gameObject.SetActive(true);
+    }
+
+    IEnumerator PageScroller()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(ScrollSpeed);
+            Next();
+        }
     }
 }

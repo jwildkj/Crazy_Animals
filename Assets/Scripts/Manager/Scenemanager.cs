@@ -10,6 +10,8 @@ using static Func;
 public class Scenemanager : MonoBehaviour
 {
     public static Scenemanager instance;
+    public string CurrentScene;
+    public bool IsFading;
     [SerializeField] private Image fadepannel;
 
     private void Awake()
@@ -36,6 +38,7 @@ public class Scenemanager : MonoBehaviour
     }
     public void FadeOutAndChangeScene(string _sceneidx)
     {
+        IsFading = true;
         BlackInOut(FADE.IN, 0.5f, fadepannel, this, () => 
         { 
             FadeIn(0.5f);
@@ -53,7 +56,7 @@ public class Scenemanager : MonoBehaviour
 
     public void FadeIn(float _time)
     {
-        BlackInOut(FADE.OUT, _time, fadepannel, this, () => { fadepannel.enabled = false; } );
+        BlackInOut(FADE.OUT, _time, fadepannel, this, () => { fadepannel.enabled = false; IsFading = false; } );
     }
 
     public void FadeOut(float _time)
@@ -87,6 +90,8 @@ public class Scenemanager : MonoBehaviour
             Delegate.OnTitleLoaded?.Invoke();
         if (scene.name == "Ending")
             Delegate.OnEndingLoaded?.Invoke();
+
+        CurrentScene = scene.name;
     }
 
     void LogoAnimation()

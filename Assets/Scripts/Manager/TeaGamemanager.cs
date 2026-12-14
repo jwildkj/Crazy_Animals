@@ -20,7 +20,6 @@ public class TeaGamemanager : MonoBehaviour
     [SerializeField] private int BaseLimit = 3; 
 
     private bool isbrewing;
-    private bool brewfin;
     public void BrewbuttonDown() { 
         Audiomanager.instance.SetLoop(1, true);
         Audiomanager.instance.PlaySFXName("WaterBoil");
@@ -29,7 +28,7 @@ public class TeaGamemanager : MonoBehaviour
     public void BrewbuttonUp() {
         Audiomanager.instance.SetLoop(1, false);
         Audiomanager.instance.StopSFX();
-        isbrewing = false; brewfin = true; 
+        isbrewing = false;
     }
 
     //---------------------Cacheing
@@ -54,6 +53,10 @@ public class TeaGamemanager : MonoBehaviour
     private Button[] ToppingButtons = new Button[(int)TOPPING.END];
     private Button Servebutton;
     private Tooltip Tooltip;
+    private ParticleSystem Steam;
+    private ParticleSystemRenderer SteamRenderer;
+    private MaterialPropertyBlock PropBlock;
+    private static readonly int PropertyAId = Shader.PropertyToID("_A");
     //-------------------------------
 
     [Space(100)]
@@ -62,7 +65,6 @@ public class TeaGamemanager : MonoBehaviour
     [SerializeField] private List<BASE> CurBases;
     [SerializeField] private List<TOPPING> CurToppings;
     [SerializeField] private List<RecipeData> CurDrinks;
-    private bool Brewed = false;
 
     private void Start()
     {
@@ -78,6 +80,9 @@ public class TeaGamemanager : MonoBehaviour
         TeaRect = UImanager.instance.UIs[9].transform;
         Tooltip = UImanager.instance.UIs[10].GetComponent<Tooltip>();
         GaegeRect = Gaege.GetComponent<RectTransform>();
+        Steam = UImanager.instance.UIs[11].GetComponent<ParticleSystem>();
+        SteamRenderer = Steam.GetComponent<ParticleSystemRenderer>();
+        PropBlock = new MaterialPropertyBlock();
 
         barheight     = Bar.GetComponent<RectTransform>().rect.height;
         Target[0] = UImanager.instance.UIs[3].transform.GetChild(0).GetComponent<RectTransform>();
@@ -210,7 +215,7 @@ public class TeaGamemanager : MonoBehaviour
 
 
         }
-
+        PointerSpeed = Mathf.Abs(PointerSpeed);
         Animationmanager.instance.PlayAnim(3, "ToBrew");
         LeafUIs.gameObject.SetActive(false);
         StopAllCoroutines();
@@ -223,7 +228,7 @@ public class TeaGamemanager : MonoBehaviour
 
     IEnumerator Brew()
     {
-        GaegeRect.localScale = new Vector2(1, 0);
+        GaegeRect.localScale = new Vector2(1, 0.01f);
         Vector2 pointervec = new Vector2(0, -1);
         RectTransform pointertrans = Pointer.GetComponent<RectTransform>();
 
@@ -237,10 +242,12 @@ public class TeaGamemanager : MonoBehaviour
             {
                 if(difficulty == Difficulty.EASY)
                 {
-                    GaegeRect.localScale += new Vector3(0, PointerSpeed, 1) * Time.deltaTime;
-                    if (GaegeRect.localScale.y > 0.99f)
-                        GaegeRect.localScale = new Vector2(1, 0.99f);
-
+                    GaegeRect.localScale += new Vector3(0, PointerSpeed * pointervec.y, 1) * Time.deltaTime;
+                    SteamRenderer.GetPropertyBlock(PropBlock);
+                    PropBlock.SetFloat(PropertyAId, GaegeRect.localScale.y * 2);
+                    SteamRenderer.SetPropertyBlock(PropBlock);
+                    if (0f > GaegeRect.localScale.y) pointervec = new Vector2(0, 1);
+                    if (GaegeRect.localScale.y > 0.99f) pointervec = new Vector2(0, -1);
                 }
                 else
                 {
@@ -250,14 +257,9 @@ public class TeaGamemanager : MonoBehaviour
                 }
                 yield return null;
             }
-            if (Input.GetMouseButtonUp(0) && brewfin)
+            if (Input.GetMouseButtonUp(0))
             {
-                CurDrink = Judge();
-                CurDrinks.Add(CurDrink);
-                Brewed = true;
-                CurDrink = null;            
                 Servebutton.interactable = true;
-                yield break;                
             }
 
             yield return null;
@@ -310,7 +312,13 @@ public class TeaGamemanager : MonoBehaviour
     public void ToMainGame()
     {
         Audiomanager.instance.PlaySFXName("CupMove");
-        if(CurDrinks.Count < GameManager.instance.CurdrinkCount)
+        CurDrink = Judge();
+        CurDrinks.Add(CurDrink);
+        StopCoroutine(Brew());
+        CurDrink = null;
+        CurBases.Clear();
+        CurToppings.Clear();
+        if (CurDrinks.Count < GameManager.instance.CurdrinkCount)
         {
             StartCoroutine(NextTea());
             return;
@@ -319,6 +327,7 @@ public class TeaGamemanager : MonoBehaviour
         {
             GameManager.instance.ReturningFromTeaGame = true;
             Animationmanager.instance.PlayAnim(7, "TeaSubmit");
+            StartCoroutine(SteamFadeOut(0.1f));
             ++DataManager.instance.Teagame;
             DelayAction(GameManager.instance, 0.23f, () => {
                 Scenemanager.instance.Changescene("MainGame");
@@ -338,6 +347,25 @@ public class TeaGamemanager : MonoBehaviour
             if (i < CurBases.Count) LeafUImages[i].sprite = Resourcemanager.instance.GetSprite("LeafUI", 1);
             else LeafUImages[i].sprite = Resourcemanager.instance.GetSprite("LeafUI", 0);
         }
+    }
+    IEnumerator SteamFadeOut(float time)
+    {
+        bool isDone = false;
+        SteamRenderer.GetPropertyBlock(PropBlock);
+
+        while (!isDone)
+        {
+            isDone = true; // 일단 완료되었다고 가정
+            float currentA = PropBlock.GetFloat(PropertyAId);
+            float nextA = Mathf.MoveTowards(currentA, 0, Time.deltaTime / time);
+
+            PropBlock.SetFloat(PropertyAId, nextA);
+            SteamRenderer.SetPropertyBlock(PropBlock);
+
+            if (Mathf.Abs(nextA) > 0.001f) isDone = false;
+            yield return null;
+        }
+
     }
     private void RefreshTeaRectUI()
     {
@@ -376,7 +404,7 @@ public class TeaGamemanager : MonoBehaviour
             else if (CurBases.Count == 3) Animationmanager.instance.PlayAnim(6, "TopToppingDisappear", true);
         }
 
-        DelayAction(GameManager.instance, 0.8f, () =>
+        DelayAction(GameManager.instance, 0.5f, () =>
         {
             for (int i = 0; i < LeafUImages.Length; i++)
             {
@@ -386,14 +414,13 @@ public class TeaGamemanager : MonoBehaviour
         });
         Audiomanager.instance.PlaySFXName("Trash");
         GameManager.instance.Trash++;
+
+        CurDrink = null;
         CurBases.Clear();
         CurToppings.Clear();
-        CurDrink = null;
-        if (Brewed)
-        {
-            CurDrinks[CurDrinks.Count - 1] = null;
-            Brewed = false;
-        }
+        SteamRenderer.GetPropertyBlock(PropBlock);
+        PropBlock.SetFloat(PropertyAId, 0);
+        SteamRenderer.SetPropertyBlock(PropBlock);
 
         StopAllCoroutines();
         Animationmanager.instance.PlayAnim(3, "Toingred");
@@ -405,15 +432,15 @@ public class TeaGamemanager : MonoBehaviour
     IEnumerator NextTea()
     {
         int prevbasecount = CurBases.Count;
-        CurBases.Clear();
-        CurToppings.Clear();
-        CurDrink = null;
-
         Animationmanager.instance.PlayAnim(5, "TheometerDisappear");
+        StartCoroutine(SteamFadeOut(0.2f));
         Animationmanager.instance.PlayAnim(7, "NextTea");
         yield return new WaitForSeconds(0.6f);
         for (int i = 0; i < prevbasecount; i++) Animationmanager.instance.PlayAnim(i, "TeaLeafDisappear", true);
         Animationmanager.instance.PlayAnim(3, "Toingred");
+        SteamRenderer.GetPropertyBlock(PropBlock);
+        PropBlock.SetFloat(PropertyAId, 0);
+        SteamRenderer.SetPropertyBlock(PropBlock);
         yield return new WaitForSeconds(0.5f);
         for (int i = 0; i < LeafUImages.Length; i++)
         {

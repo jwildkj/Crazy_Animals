@@ -33,7 +33,6 @@ public class Audiomanager : MonoBehaviour
             BGMsource.Play();
         };
         if (Debug) TitleBGM();
-        Func.DelayAction(this, 0.1f, () => { SFXsource.Play(); });
     }
     public void PlayBGMString(string _idx)
     {
