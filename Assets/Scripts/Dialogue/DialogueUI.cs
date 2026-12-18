@@ -262,7 +262,7 @@ public class DialogueUI : MonoBehaviour
         HideBubbles();
 
         currentSelect = select;
-        currentSelectButtonIndex = 0;
+        currentSelectButtonIndex = -1;
 
         // 선택지 UI 초기화
         selectText1.text = "";
@@ -327,6 +327,11 @@ public class DialogueUI : MonoBehaviour
         // 선택
         if (Input.GetKeyDown(KeyCode.Space))
         {
+            if (currentSelectButtonIndex == -1)
+            {
+                return;
+            }
+
             SelectButtonSelected();
         }
     }
