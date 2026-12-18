@@ -5301,7 +5301,7 @@ MonoBehaviour:
   - Scenemanager
   Params:
   - PParams:
-    - MainGame
+    - Title
   Event:
     m_PersistentCalls:
       m_Calls:

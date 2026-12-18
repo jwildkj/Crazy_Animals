@@ -52,7 +52,7 @@ public class DataManager : MonoBehaviour
     {
         Day = 0;
         Time = 0;
-        Money = 0;
+        Money = 100;
         for (int i = 0; i < Base.Length; i++) Base[i] = INITALBASE;
         for (int i = 0; i < Topping.Length; i++) Topping[i] = INITALTOPPING;
         for (int i = 0; i < CropGrowthIndex.Length; i++) CropGrowthIndex[i] = 0;
