@@ -58,12 +58,13 @@ public class DialogueUI : MonoBehaviour
     [HideInInspector] public bool skipContentTyping = false;
 
     [Header("Select State")]
-    private int currentSelectButtonIndex = 0;
+    private int currentSelectButtonIndex = -1;
     private Select currentSelect;
 
     private void Awake()
     {
-
+        selectButton1.GetComponent<Button>().onClick.AddListener(() => SelectButtonClick(0));
+        selectButton2.GetComponent<Button>().onClick.AddListener(() => SelectButtonClick(1));
     }
 
     private void Start()
@@ -273,7 +274,6 @@ public class DialogueUI : MonoBehaviour
 
         // 선택지 버튼 표시
         selectButtons.SetActive(true);
-
         selectButton1.SetActive(true);
         selectButton2.SetActive(true);
 
@@ -286,7 +286,20 @@ public class DialogueUI : MonoBehaviour
         //selectText1.text = text1;
         //selectText2.text = text2;
 
+        //HighlightSelectButton();
+    }
+    public void SelectButtonClick(int index)
+    {
+        if (isTyping || ignoreInputFrame)
+        {
+            return;
+        }
+
+        currentSelectButtonIndex = index;
+
         HighlightSelectButton();
+
+        SelectButtonSelected();
     }
 
     private void SelectButtonInputHandler()
@@ -320,16 +333,9 @@ public class DialogueUI : MonoBehaviour
 
     private void SelectButtonSelected()
     {
-        if (currentSelect == null)
+        if (currentSelect == null || currentSelectButtonIndex < 0 ||
+            currentSelect.dialogue == null || currentSelect.dialogue.Length < 2)
         {
-            Debug.LogError("Current Select is NULL.");
-            return;
-        }
-
-        if (currentSelect.dialogue == null || currentSelect.dialogue.Length < 2)
-        {
-            Debug.LogError("Select dialogue data is invalid.");
-
             return;
         }
 
@@ -349,8 +355,7 @@ public class DialogueUI : MonoBehaviour
     {
         if (selectButton1 != null)
         {
-            Image image1 =
-                selectButton1.GetComponent<Image>();
+            Image image1 = selectButton1.GetComponent<Image>();
 
             if (image1 != null)
             {
@@ -360,8 +365,7 @@ public class DialogueUI : MonoBehaviour
 
         if (selectButton2 != null)
         {
-            Image image2 =
-                selectButton2.GetComponent<Image>();
+            Image image2 = selectButton2.GetComponent<Image>();
 
             if (image2 != null)
             {
@@ -373,7 +377,7 @@ public class DialogueUI : MonoBehaviour
     public void EndSelect()
     {
         currentSelect = null;
-        currentSelectButtonIndex = 0;
+        currentSelectButtonIndex = -1;
 
         if (selectButtons != null)
         {
