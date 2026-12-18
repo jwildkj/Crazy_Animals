@@ -47,7 +47,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         //ContextTyping() ¡ﬂ¿Ã∏È Skip
-        if (dialogueUI.isContentTyping)
+        if (dialogueUI.isTyping)
         {
             dialogueUI.skipContentTyping = true;
             return;
@@ -170,7 +170,7 @@ public class DialogueManager : MonoBehaviour
 
         isDialogue = true;
 
-        dialogueUI.PrintDialogue(dialogues, startLine);
+        dialogueUI.ShowDialogue(dialogues, startLine);
     }
 
     public void EndDialogue()
@@ -250,7 +250,8 @@ public class DialogueManager : MonoBehaviour
         isSelect = true;
         isNext = false;
 
-        dialogueUI.ShowSelect(select);
+        //dialogueUI.ShowSelect(select);
+        StartCoroutine(dialogueUI.ShowSelect(select));
     }
 
     public void SelectDialogue(int selectedDialogue)
