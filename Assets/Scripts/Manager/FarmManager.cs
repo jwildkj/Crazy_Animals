@@ -69,8 +69,14 @@ public class FarmManager : MonoBehaviour
             CropsImg[i].sprite = PlantedCropData[i].GrowthSprites[CropGrowthIndex[i]];
         }
 
-        if(DataManager.instance.Day > 0)Growth();
-    }
+        if (DataManager.instance.Day > 0) { Growth(); }
+        else if (DataManager.instance.Day == 0)
+        {
+            UImanager.instance.UIs[1].SetActive(false);
+            UImanager.instance.UIs[2].SetActive(false);
+            SwipeUI.ToLeft();
+        }
+     }
 
     public void Growth()
     {

@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
     public int Success;
     public int Fail;
     public int Trash;
-    [SerializeField] private int Curevent = 0;
+    [SerializeField] public int Curevent = 0;
     public int CurdrinkCount = 0;
     public List<RecipeData> CurDrinks;
 

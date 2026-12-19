@@ -18,9 +18,6 @@ public class TutorialManager : MonoBehaviour
         {
             prev = gameObject.transform.GetChild(0).gameObject;
             prev.SetActive(true);
-
-            UImanager.instance.UIs[1].SetActive(false);
-            UImanager.instance.UIs[2].SetActive(false);
         }
         else
         {

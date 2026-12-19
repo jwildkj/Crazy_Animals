@@ -57,6 +57,6 @@ public class DataManager : MonoBehaviour
         for (int i = 0; i < Topping.Length; i++) Topping[i] = INITALTOPPING;
         for (int i = 0; i < CropGrowthIndex.Length; i++) CropGrowthIndex[i] = 0;
         Teagame = 0;
-
+        if (GameManager.instance != null)GameManager.instance.Curevent = 0;
     }
 }
